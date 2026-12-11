@@ -1,6 +1,10 @@
-# 赋形造物工作室学院 14.0 / ZTH Studio Academy
+# 赋形造物工作室学院 / ZTH Studio Academy
 
-> 14.0.1 为未发布维护候选，增加学号搜索/导出。新安装包仍需完成对应源码材料、原生存档和安装生命周期验收；下文旧版验证不能代替候选验证。
+> **[14.0.1 已发布](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1)**。维护版增加按学号搜索和导出。Windows x64 建议下载完整 ZIP，内含安装包、可选离线 HTML 与所复用工具的对应源码材料。发行页有独立验收记录，实板刷写不在本次验证范围内。
+>
+> **[14.0.1 is available](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1).** The maintenance release adds student-ID search and export. Prefer the full Windows x64 ZIP for the installer, optional standalone HTML and corresponding source materials. See the release for validation details; flashing physical boards was not verified.
+
+ZTH Studio Academy is a bilingual, offline engineering learning workspace built around four tracks: electronics, mechanical design, programming and studio operations. It pairs short lessons with editable exercises and project handoffs.
 一个面向动手实践的离线双语工程学院。14.0 用四条清晰的学习赛道组织内容：电控与电子、机械设计与制造、编程与自主系统、内容与运营。先选择自己的主线，按先修补课，再用小项目把几组的接口连接起来；电脑操作不再占据所有人的共同起点。
 
 本版共有 **186 节课程**。提供 **31 个主要实验操作台**，另增加 **5 类机械与运营课内操作台**及 **5 类自主系统课内操作台**。这是不同范围的教学计算、可编辑练习与视觉模型，不应把这些数字相加宣传为全功能物理仿真器。
