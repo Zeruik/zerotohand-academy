@@ -14,3 +14,8 @@
 .rt-tape svg{display:block;width:100%;height:auto;fill:none;stroke-width:1.6;margin-top:6px}
 .rt-tape input[type=range]{width:100%;accent-color:#70e5c0;cursor:ew-resize;margin:0;padding:0;min-height:22px}
 .rt-info{margin:4px 0 12px}.rt-guide{color:#c0d6d9;margin-top:10px}.robotics-events{overflow-wrap:anywhere}
+
+.rt-quick{display:flex;align-items:center;gap:10px;background:#16353b;color:#edfff8;padding:7px 14px;font-size:12px;font-variant-numeric:tabular-nums}
+.rt-quick span{color:#70e5c0}.rt-quick input[type=range]{flex:1;min-width:50px;margin:0;accent-color:#70e5c0;cursor:ew-resize;padding:0;width:100px;min-height:24px}
+.rt-quick button{border:1px solid #ffffff45;color:white;background:#ffffff12;border-radius:9px;min-height:28px;padding:3px 9px;font-size:12px}
+.rt-quick output{color:#effcf8;background:none;min-width:0}

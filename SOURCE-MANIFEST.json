@@ -74,8 +74,8 @@
     },
     {
       "path": "ZeroToHand-Engineering-Academy.html",
-      "size": 9284116,
-      "sha256": "e0ebb9081bb6c69e143246e47a841970fa9fa2452be3be7c0f7376230dd1eca4"
+      "size": 9285144,
+      "sha256": "d1ba9d57702c454e7de8b9ce4674b4b088f6974b84ac0b6c28469b05a31c08b2"
     },
     {
       "path": "assets/fonts/NotoSansSC.ttf",
@@ -734,13 +734,13 @@
     },
     {
       "path": "shared-robotics/style.css",
-      "size": 5687,
-      "sha256": "23c5d9197d13785007854a53d69cd34394680b1f27d664bc1dec81aa9d8b51af"
+      "size": 6207,
+      "sha256": "7fb433306861ef92fb71b098042b94bc25ba7e203d85d859014f66024a8ebcfe"
     },
     {
       "path": "shared-robotics/ui.js",
-      "size": 21467,
-      "sha256": "2437d148655958c9188ba0f2794000a619ba7a1db498b47e8fd8a4f25fffee4a"
+      "size": 21901,
+      "sha256": "443e6f03ed61946e0b1cc311820b5fa3a32775b57b48b514ce71be03c77681d3"
     },
     {
       "path": "shared-robotics/viewport.js",
