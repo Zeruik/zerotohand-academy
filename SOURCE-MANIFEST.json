@@ -330,7 +330,7 @@
     {
       "path": "qa/archive-compatibility-v14.cjs",
       "size": 2867,
-      "sha256": "4a66cd3f120f9c888539c540d75c6ac5d388dc5063a632cc9a6919ca089ed9f4"
+      "sha256": "d5edb0cf209606b0ea2342f764d13dd936557d8c421adcb3ac57964ebb028656"
     },
     {
       "path": "qa/autonomy-v12.cjs",
@@ -630,7 +630,7 @@
     {
       "path": "qa/storage-upgrade-v14.cjs",
       "size": 6731,
-      "sha256": "864c12a2b38cd8c060d8482afb5de7899333d93a6f2d70e0e8dbc9f261e37c30"
+      "sha256": "ff6d7adf7bc0a585030f827aaadb1fc568bd96d0acedbe5081124df65110ab39"
     },
     {
       "path": "qa/store-v9.cjs",

@@ -18,8 +18,8 @@ async function check(name,run){await run();checks.push({name,passed:true});conso
   ['envelope-version',()=>envelope(fixture(),{version:2})],
   ['payload-version',()=>envelope({...fixture(),version:10})],
   ['record-version',()=>{const d=fixture();d.profiles[d.activeProfileId].version=10;return envelope(d);}],
-  ['envelope-producer',()=>envelope(fixture(),{producerVersion:'14.0.2'})],
-  ['payload-producer',()=>envelope({...fixture(),producerVersion:'14.1.0'})],
+  ['envelope-producer',()=>envelope(fixture(),{producerVersion:'14.1.1'})],
+  ['payload-producer',()=>envelope({...fixture(),producerVersion:'14.2.0'})],
   ['record-producer',()=>{const d=fixture();d.profiles[d.activeProfileId].producerVersion='15.0.0';return envelope(d);}]
  ];
  for(const [name,future]of variants)for(const slot of ['current','previous'])await check('Future '+name+' in '+slot+' blocks both read and write; neither file changes',async()=>{
@@ -42,7 +42,7 @@ async function check(name,run){await run();checks.push({name,passed:true});conso
   const {file,store}=await pair('both-corrupt','bad-current','bad-previous');await assert.rejects(store.load(),/STORE_UNREADABLE/);await assert.rejects(store.save(fixture()),/STORE_UNREADABLE/);assert.equal(await fs.readFile(file,'utf8'),'bad-current');assert.equal(await fs.readFile(file+'.previous','utf8'),'bad-previous');
  });
  await check('Incoming future data is rejected before rewriting the producer marker',async()=>{
-  const {file,store}=await pair('incoming',envelope(fixture()));const before=await fs.readFile(file,'utf8');for(const value of [{...fixture(),version:10},{...fixture(),producerVersion:'14.0.2'}])assert.throws(()=>store.save(value),/STORE_NEWER_VERSION/);assert.equal(await fs.readFile(file,'utf8'),before);
+  const {file,store}=await pair('incoming',envelope(fixture()));const before=await fs.readFile(file,'utf8');for(const value of [{...fixture(),version:10},{...fixture(),producerVersion:'14.1.1'}])assert.throws(()=>store.save(value),/STORE_NEWER_VERSION/);assert.equal(await fs.readFile(file,'utf8'),before);
  });
  await check('A valid older marker is accepted and concurrent saves preserve ordered snapshots',async()=>{
   const {file,store}=await pair('older-producer',envelope({...fixture(),producerVersion:'9.9.9'}));assert.equal((await store.load()).data.producerVersion,'9.9.9');await Promise.all([store.save(fixture(7)),store.save(fixture(8))]);assert.equal((await store.load()).data.revision,8);const previous=JSON.parse(codec.decrypt(Buffer.from(JSON.parse(await fs.readFile(file+'.previous','utf8')).ciphertext,'base64')));assert.equal(previous.revision,7);assert.equal(previous.producerVersion,'14.1.0');

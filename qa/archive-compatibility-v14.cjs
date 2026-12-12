@@ -7,7 +7,7 @@ async function check(name,fn){await fn();checks.push({name,passed:true});console
  const a=await load();windows.push(a);const p=a.w.ProfileStore9;await p.save();const record=plain(p.record()),snapshot=plain(p.snapshot());
  await check('Current records and encrypted portable archives retain their producer version',async()=>{assert.equal(snapshot.producerVersion,'14.1.0');assert.equal(record.producerVersion,'14.1.0');const packed=await p.archive.pack(record,'fictional-qa-password');assert.deepEqual(plain(await p.archive.unpack(packed,'fictional-qa-password')),record);});
  await check('Future versions and unknown course data reject import without truncating existing learners',async()=>{
-  const bad=[{...record,version:10},{...record,producerVersion:'14.1.0'},{...record,done:['future-course']},{...record,notes:{'future-course':'keep this note'}},{...record,cases8:{'future-course':{predict:'keep'}}},{...record,answers9:{drafts:{'future-course':{q:{value:'keep'}}},attempts:[]}}];
+  const bad=[{...record,version:10},{...record,producerVersion:'14.2.0'},{...record,done:['future-course']},{...record,notes:{'future-course':'keep this note'}},{...record,cases8:{'future-course':{predict:'keep'}}},{...record,answers9:{drafts:{'future-course':{q:{value:'keep'}}},attempts:[]}}];
   for(const r of bad){await assert.rejects(p.importRecord(r,'keep'),/STORE_NEWER_VERSION|STORE_CATALOG_UNSUPPORTED/);assert.deepEqual(plain(p.snapshot()),snapshot);}
  });
  await check('A newer browser store or unknown catalogue blocks automatic writes and keeps original bytes',async()=>{
