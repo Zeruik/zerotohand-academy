@@ -1,6 +1,6 @@
 {
   "product": "academy",
-  "version": "14.0.1",
+  "version": "14.1.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -34,8 +34,8 @@
     },
     {
       "path": "NEXT-RELEASE.md",
-      "size": 2026,
-      "sha256": "b4c2a0ed6d4a31d1005cab2abab07bb56228a0f321dd2292811e7cdf8daae892"
+      "size": 2433,
+      "sha256": "bb9ad1f3bd1a8376eec63910a567b2293cfa47eeda95021a7b373941e2d2b7d1"
     },
     {
       "path": "PRIVACY-ZH.txt",
@@ -44,13 +44,13 @@
     },
     {
       "path": "README.md",
-      "size": 41874,
-      "sha256": "870f2338a753e9d62117f497d6dcfc26563a2253b535b32c14cb0caf20e687e3"
+      "size": 43216,
+      "sha256": "ede6980c9c3b0e2e61bbf2bcfb2811cea3417108a0f8f04a2854f8b4dfbb67eb"
     },
     {
       "path": "README.txt",
       "size": 1019,
-      "sha256": "0930eb55b8ced4421ae7c6a06f2ef8601a9a8b29c9b48dd6699b7ca8dc37d902"
+      "sha256": "31e0ecc38f360cfce929e8122a5f6201d35e644d63b6f528f726343b378a30a9"
     },
     {
       "path": "SCOPE-v14.md",
@@ -70,12 +70,12 @@
     {
       "path": "ZeroToHand-Desktop.iss",
       "size": 28096,
-      "sha256": "bf37bf6f18fef72e5ac14404ca8486cab95cab87a2c4e92dc49f8bb9d29d1a0e"
+      "sha256": "6ea63e8f7256c333088fd3daf2a204874dfccfd8c89806d2b26e41f1d26391ca"
     },
     {
       "path": "ZeroToHand-Engineering-Academy.html",
-      "size": 9277320,
-      "sha256": "7a242fe48d574be71ce2d17e7a18db6591aa2fc61143960b6e8c366ea0915622"
+      "size": 9284116,
+      "sha256": "e0ebb9081bb6c69e143246e47a841970fa9fa2452be3be7c0f7376230dd1eca4"
     },
     {
       "path": "assets/fonts/NotoSansSC.ttf",
@@ -235,7 +235,7 @@
     {
       "path": "build-exe-brand-v14.cjs",
       "size": 2920,
-      "sha256": "ee0fce5a016d165a072bc4a5e3a4214feec0acc03c5324c3f2ee8a1c4b5e5d5f"
+      "sha256": "0d9dc09e15cc9ef9852daa3029d191112bf97b2018baaee64c7fe7d7a00781bc"
     },
     {
       "path": "build-flashing.cjs",
@@ -270,7 +270,7 @@
     {
       "path": "desktop/package.json",
       "size": 311,
-      "sha256": "53d0879777698a6591398c4a8989ee30560165a54288150bbca34a0d9e1becc8"
+      "sha256": "b42b44d8308c01ea760755f69f12b1734795ceea5e4be8aa9f5946b4c6b0e4a5"
     },
     {
       "path": "desktop/preload.cjs",
@@ -305,12 +305,12 @@
     {
       "path": "desktop/store.cjs",
       "size": 6780,
-      "sha256": "f50b8dfdc271623773aa53f14c5872552a5d3affc9ac2a1ae91c35db43966aef"
+      "sha256": "f11555ecec7eb8a65c00dfae7468a0336a1cb0188c63d2131261a84839383f42"
     },
     {
       "path": "package-release-v14.cjs",
       "size": 27276,
-      "sha256": "e99b56419eae29c1e8c8957f39a46df96588c83619744e60e1f3fdba949287fb"
+      "sha256": "4c5e2fe96f08ca5b7f6af15eba7812c83bd8ad6b111415f4e0df069497551098"
     },
     {
       "path": "qa/archive-compatibility-v10.cjs",
@@ -330,7 +330,7 @@
     {
       "path": "qa/archive-compatibility-v14.cjs",
       "size": 2867,
-      "sha256": "51e78009440982a11319fa3c5330e6f20cea39e0d6c3330e341e66d21a413a8a"
+      "sha256": "4a66cd3f120f9c888539c540d75c6ac5d388dc5063a632cc9a6919ca089ed9f4"
     },
     {
       "path": "qa/autonomy-v12.cjs",
@@ -450,7 +450,7 @@
     {
       "path": "qa/installer-lifecycle-v14.cjs",
       "size": 11343,
-      "sha256": "477980ed38fbb2f6d41a917d64e2d44bc4e0c38b87c0b201d81496774862161e"
+      "sha256": "40f1a1f5d9ff6fbe6675a5fcda6d266e3c63895ded03afc44303bda7fef22d88"
     },
     {
       "path": "qa/installer-version-v14.cjs",
@@ -475,7 +475,7 @@
     {
       "path": "qa/integration-v14.cjs",
       "size": 5346,
-      "sha256": "782c8732b6ab06abfc6ea77bcc5b966aaf1038a9a46ec36d24c60406d33f7c58"
+      "sha256": "018f7a099701d9a1296c22bf73b2a58413e78a08c0525e28307ace7b931e9178"
     },
     {
       "path": "qa/interface-v8.cjs",
@@ -555,12 +555,12 @@
     {
       "path": "qa/protection-native-v14.cjs",
       "size": 7672,
-      "sha256": "8444f42594b051c2dfa66d00d4a5e5349d24ba880efd0e58b155077261a2d798"
+      "sha256": "5970ee9337492c5be59010efa942960c10ae7b74b9a6c8c5f29ac8130daecf45"
     },
     {
       "path": "qa/publication-guard.test.cjs",
       "size": 2183,
-      "sha256": "c2fb2df4ffae45908ddd0dacf67ff11c1cd8104be52f628b91db128a2881b54c"
+      "sha256": "0a1e3e1e5bb7a593af0fcd950f81a7e047806067c3e57a6154789f7af803a82a"
     },
     {
       "path": "qa/quality-v7.cjs",
@@ -630,7 +630,7 @@
     {
       "path": "qa/storage-upgrade-v14.cjs",
       "size": 6731,
-      "sha256": "0090cbca9bf5f7d58ba64d729b8f7cfb88c7a943161b1fcb6b6ffc4568cbe70a"
+      "sha256": "864c12a2b38cd8c060d8482afb5de7899333d93a6f2d70e0e8dbc9f261e37c30"
     },
     {
       "path": "qa/store-v9.cjs",
@@ -684,8 +684,8 @@
     },
     {
       "path": "scripts/publish-release.cjs",
-      "size": 9533,
-      "sha256": "473bc7a3b29bb5cb1a6d8349b9a1be3597a97a6c6d8affcd0ea18a165e69d582"
+      "size": 9535,
+      "sha256": "5ccf59cf24c0f09667369ee4cc2eac6cbbf7145808a73e5d5c12e05449a28f68"
     },
     {
       "path": "setup-small.bmp",
@@ -734,13 +734,13 @@
     },
     {
       "path": "shared-robotics/style.css",
-      "size": 4500,
-      "sha256": "6c16d124304e9d3ee13f1d7d960fe8a0a6e428644aeeac3058b0e8577a285d60"
+      "size": 5687,
+      "sha256": "23c5d9197d13785007854a53d69cd34394680b1f27d664bc1dec81aa9d8b51af"
     },
     {
       "path": "shared-robotics/ui.js",
-      "size": 16096,
-      "sha256": "280faa3e0d29e15e5ec31ea6c5c08896515c1c96806b359b8b75e9db83806003"
+      "size": 21467,
+      "sha256": "2437d148655958c9188ba0f2794000a619ba7a1db498b47e8fd8a4f25fffee4a"
     },
     {
       "path": "shared-robotics/viewport.js",
@@ -875,7 +875,7 @@
     {
       "path": "src/experience-v10.js",
       "size": 5134,
-      "sha256": "dcbeb5c6f41269a29ca4f9d1bd6cb36e1617714c7fa7e337233d18fe77a4ce3c"
+      "sha256": "0c4ee1865fe07d987c9a860c013bb8d297faf764a41aadab74ece1123661a3e0"
     },
     {
       "path": "src/experience-v4.css",
@@ -1010,7 +1010,7 @@
     {
       "path": "src/profiles-v9.js",
       "size": 35029,
-      "sha256": "f905e5ba725abc221809e912b17471220d639e96819965fe94469dabba2ee891"
+      "sha256": "70be9bba076e296e5a186932548e444ec992deec26fc8a4431a85be28092469f"
     },
     {
       "path": "src/robot-assets-v8.js",

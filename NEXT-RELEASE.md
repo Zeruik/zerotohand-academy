@@ -1,3 +1,11 @@
+# 14.1.0 · Studio Lab
+
+机器人实验新增三维时间轴。先执行标准任务，再比较偏高抓取、慢走步态或增重飞行。拖动回放查看模型，保留曲线对比同一时间的读数。
+
+Scrub 3D motion, pin a reference and compare grasp height, gait or payload in paired experiments.
+
+[Release](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.1.0) · SHA256SUMS.txt
+
 # 14.0.1 维护记录与后续计划
 
 14.0.1 已发布：[Release](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1)。发布标签提交：`fc85d58608ead65e8555f829f5e2ee7112955be8`。本文件是发布后的文档更新；精确构建输入请使用发布标签。

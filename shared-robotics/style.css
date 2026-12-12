@@ -3,3 +3,14 @@
 .robotics-route-step13{padding:22px 0;border-top:1px solid var(--line,#ddd)}.robotics-route-step13 p{max-width:86ch;line-height:1.9}.robotics-route-step13 textarea{width:100%;min-height:90px;margin:10px 0}.robotics-route-step13>label{display:block;margin-top:14px}.robotics-project-routes13>p{max-width:90ch;line-height:1.9}
 
 .robotics-render-mode{position:absolute;left:12px;bottom:10px;z-index:2;margin:0;padding:6px 10px;border-radius:9px;background:#fffaf0e8;color:#345046;font-size:11px;line-height:1.5;max-width:90%;pointer-events:none}
+
+.robotics-stage-card:has(.rt-tape){position:relative;top:auto;min-width:0}
+.rt-tape{margin:4px 14px 12px;border-radius:18px;background:linear-gradient(115deg,#113336,#172530);padding:16px;color:#effcf8;font:13px/1.55 system-ui;min-width:0;font-variant-numeric:tabular-nums}
+.rt-tape header,.rt-tape footer{position:static;display:flex;flex-flow:row wrap;align-items:center;gap:7px;background:none;color:inherit;padding:0;border:none;height:auto}
+.rt-tape header b{font-size:15px;color:inherit}.rt-clock{margin-right:auto;color:#70e5c0}
+.rt-tape button{font-size:12px;color:#effcf8;background:#ffffff12;border:1px solid #ffffff38;border-radius:9px;padding:6px 10px;min-height:32px}
+.rt-tape button:hover{background:#ffffff28}.rt-tape button:disabled{opacity:.5}
+.rt-tape button[data-tape=base]{background:#70e5c0;color:#142d2b}.rt-tape button[data-tape=test]{color:#ffcb91}
+.rt-tape svg{display:block;width:100%;height:auto;fill:none;stroke-width:1.6;margin-top:6px}
+.rt-tape input[type=range]{width:100%;accent-color:#70e5c0;cursor:ew-resize;margin:0;padding:0;min-height:22px}
+.rt-info{margin:4px 0 12px}.rt-guide{color:#c0d6d9;margin-top:10px}.robotics-events{overflow-wrap:anywhere}

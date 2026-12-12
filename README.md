@@ -1,8 +1,22 @@
 # 赋形造物工作室学院 / ZTH Studio Academy
 
-> **[14.0.1 已发布](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1)**。维护版增加按学号搜索和导出。Windows x64 建议下载完整 ZIP，内含安装包、可选离线 HTML 与所复用工具的对应源码材料。发行页有独立验收记录，实板刷写不在本次验证范围内。
+## [14.1.0 · Studio Lab](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.1.0)
+
+机器人实验新增三维时间轴。先执行标准任务，再比较偏高抓取、慢走步态或增重飞行。拖动回放查看模型，保留曲线对比同一时间的读数。
+
+Scrub 3D motion, pin a reference and compare grasp height, gait or payload in paired experiments.
+
+升级前请先导出备份。实验使用本地教学数据，不能代替实物验收。
+
+Back up your projects before upgrading. Teaching simulations do not certify hardware.
+
+**理工阿白菌 / TechABJ · 赋形造物工作室**
+
+---
+
+> **[14.0.1 历史版本](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1)**。维护版增加按学号搜索和导出。Windows x64 建议下载完整 ZIP，内含安装包、可选离线 HTML 与所复用工具的对应源码材料。发行页有独立验收记录，实板刷写不在本次验证范围内。
 >
-> **[14.0.1 is available](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1).** The maintenance release adds student-ID search and export. Prefer the full Windows x64 ZIP for the installer, optional standalone HTML and corresponding source materials. See the release for validation details; flashing physical boards was not verified.
+> **[14.0.1 previous release](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.0.1).** The maintenance release adds student-ID search and export. Prefer the full Windows x64 ZIP for the installer, optional standalone HTML and corresponding source materials. See the release for validation details; flashing physical boards was not verified.
 
 ZTH Studio Academy is a bilingual, offline engineering learning workspace built around four tracks: electronics, mechanical design, programming and studio operations. It pairs short lessons with editable exercises and project handoffs.
 一个面向动手实践的离线双语工程学院。14.0 用四条清晰的学习赛道组织内容：电控与电子、机械设计与制造、编程与自主系统、内容与运营。先选择自己的主线，按先修补课，再用小项目把几组的接口连接起来；电脑操作不再占据所有人的共同起点。
