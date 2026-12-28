@@ -18,3 +18,9 @@ contextBridge.exposeInMainWorld('zthDesktop9', {
   },
   respondClose: allow => ipcRenderer.invoke('zth9:close-response', allow === true),
 });
+
+contextBridge.exposeInMainWorld('zthVision',{
+ camera:request=>ipcRenderer.invoke('vision:camera',request===true),
+ sample:()=>ipcRenderer.invoke('vision:sample'),
+ detect:input=>ipcRenderer.invoke('vision:detect',input)
+});

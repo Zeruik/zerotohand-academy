@@ -40,6 +40,8 @@ async function refreshApp(){
  if(!await exists(path.join(bundle,'ZeroToHand.exe')))throw Error('Build the runtime and toolchain before refreshing application content.');
  const app=path.join(bundle,'resources/app');await fs.mkdir(io(app),{recursive:true});
  for(const file of ['profile-directory.cjs','package.json','main.cjs','preload.cjs','store.cjs','manager-store.cjs','storage-path.cjs','flashing.cjs','protection.cjs','file-key.cjs'])await fs.copyFile(io(path.join(root,'desktop',file)),io(path.join(app,file)));
+ await fs.mkdir(path.join(app,'vision'),{recursive:true});
+ for(const f of ["detector.cjs","vision-host.cjs","yolox.onnx","Banana-Single.jpg","YOLOX-LICENSE.txt","ORT-LICENSE.txt","ORT-ThirdPartyNotices.txt","ort.wasm.min.js","ort-wasm-simd-threaded.mjs","ort-wasm-simd-threaded.wasm","NOTICES.md"])await fs.copyFile(path.join(root,'vision',f),path.join(app,'vision',f));
  const html=await fs.readFile(io(path.join(root,'ZeroToHand-Engineering-Academy.html')));await fs.writeFile(io(path.join(app,'index.html')),html);
  await fs.copyFile(io(path.join(root,'ZeroToHand-Academy.ico')),io(path.join(app,'icon.ico')));
  await fs.mkdir(path.join(app,'assets','fonts'),{recursive:true});for(const n of ['NotoSansSC.ttf','OFL-NotoSansSC.txt','SOURCE.json'])await fs.copyFile(path.join(root,'assets/fonts',n),path.join(app,'assets/fonts',n));

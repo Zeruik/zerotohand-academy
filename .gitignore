@@ -13,3 +13,8 @@ data/
 *.zthdb*
 *.zthscreen
 *.log
+dev-notes/
+*.zthdb*
+ZTH-calibration*.json
+ZTH-pick*.json
+ZTH-detection*.zip

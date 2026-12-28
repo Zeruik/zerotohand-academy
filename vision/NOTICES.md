@@ -1,0 +1,6 @@
+
+## Local vision / 离线视觉
+- YOLOX weights from [OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_yolox), Apache 2.0. Unmodified object_detection_yolox_2022nov.onnx. See YOLOX-LICENSE.txt. SHA-256 c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063.
+- [ONNX Runtime Web 1.31.1](https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz), Microsoft, MIT. See ORT-LICENSE.txt and ORT-ThirdPartyNotices.txt. Unmodified WASM distribution components. npm integrity sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==.
+- [Banana-Single.jpg](https://commons.wikimedia.org/wiki/File:Banana-Single.jpg), Evan-Amos, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Original unchanged. Resized training exports of this image retain the same license. This license applies to the sample photograph, separately from the program.
+- [OpenCV pose conventions and hand–eye equations](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html), [YOLO detection layout](https://docs.ultralytics.com/datasets/detect/). The numerical solvers and teaching UI are original. No connection to a physical controller.

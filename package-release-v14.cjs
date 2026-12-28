@@ -4,15 +4,15 @@ const crypto = require('crypto');
 const cp = require('child_process');
 
 const ROOT = fs.realpathSync(__dirname);
-const VERSION = '14.1.0';
+const VERSION = '14.2.0';
 const SOURCE_FOLDER = 'publish/zerotohand-academy-v14';
-const RELEASE_FOLDER = 'release/ZeroToHand-Academy-Windows-v14.1.0';
+const RELEASE_FOLDER = 'release/ZeroToHand-Academy-Windows-v14.2.0';
 const INSTALLER = 'dist/Install-ZeroToHand-v14.exe';
 const APP_HTML = 'ZeroToHand-Engineering-Academy.html';
 
 // Public inputs are deliberately enumerated. Add a new required source file here.
 // A folder-wide copy would make a stray learner archive or developer log public.
-const SOURCE_FILES = ['shared-robotics/renderer.js','typography.css','assets/fonts/NotoSansSC.ttf','assets/fonts/OFL-NotoSansSC.txt','assets/fonts/SOURCE.json','src/workflow-content-v14.js','src/workflow-lab-v14.js','src/workflow-v14.css','qa/workflow-v14.cjs','desktop/file-key.cjs','qa/file-key.cjs','qa/archive-compatibility-v14.cjs','qa/installer-lifecycle-v14.cjs','qa/protection-native-v14.cjs','qa/storage-upgrade-v14.cjs','desktop/profile-directory.cjs','shared-robotics/projects.js','src/robot-projects-v13.js','src/robotics-register-v13.js','src/robotics-academy-v13.js','shared-robotics/core.js','shared-robotics/viewport.js','shared-robotics/ui.js','shared-robotics/style.css','shared-robotics/courses.js','shared-robotics/engine-entry.js','shared-robotics/LICENSE-CONTENT.txt','shared-robotics/qa-core.cjs','desktop/runtime-tools.cjs','desktop/runtime-lock.json','qa/integration-v14.cjs',
+const SOURCE_FILES = ["vision/detector.cjs","vision/vision-host.cjs","vision/yolox.onnx","vision/Banana-Single.jpg","vision/YOLOX-LICENSE.txt","vision/ORT-LICENSE.txt","vision/ORT-ThirdPartyNotices.txt","vision/ort.wasm.min.js","vision/ort-wasm-simd-threaded.mjs","vision/ort-wasm-simd-threaded.wasm","vision/NOTICES.md","vision/geometry.js","vision/annotations.js","vision/station.js","vision/station.css",'shared-robotics/renderer.js','typography.css','assets/fonts/NotoSansSC.ttf','assets/fonts/OFL-NotoSansSC.txt','assets/fonts/SOURCE.json','src/workflow-content-v14.js','src/workflow-lab-v14.js','src/workflow-v14.css','qa/workflow-v14.cjs','desktop/file-key.cjs','qa/file-key.cjs','qa/archive-compatibility-v14.cjs','qa/installer-lifecycle-v14.cjs','qa/protection-native-v14.cjs','qa/storage-upgrade-v14.cjs','desktop/profile-directory.cjs','shared-robotics/projects.js','src/robot-projects-v13.js','src/robotics-register-v13.js','src/robotics-academy-v13.js','shared-robotics/core.js','shared-robotics/viewport.js','shared-robotics/ui.js','shared-robotics/style.css','shared-robotics/courses.js','shared-robotics/engine-entry.js','shared-robotics/LICENSE-CONTENT.txt','shared-robotics/qa-core.cjs','desktop/runtime-tools.cjs','desktop/runtime-lock.json','qa/integration-v14.cjs',
   'src/tracks-content-v12.js','src/tracks-content-v12.css','src/tracks-v12.js','src/tracks-v12.css',
   'src/autonomy-content-v12.js','src/autonomy-labs-v12.js','src/autonomy-labs-v12.css',
   'qa/tracks-content-v12.cjs','qa/tracks-v12.cjs','qa/autonomy-v12.cjs','qa/integration-v12.cjs',
@@ -301,7 +301,7 @@ function checkRuntimePayload() {
     }
   }
   const expected = runtimeFiles.map((file) => file === 'electron.exe' ? 'ZeroToHand.exe' : file);
-  const appFiles = [{from:'desktop/profile-directory.cjs',to:'resources/app/profile-directory.cjs'},
+  const appFiles = [...["Banana-Single.jpg","detector.cjs","NOTICES.md","ORT-LICENSE.txt","ORT-ThirdPartyNotices.txt","ort-wasm-simd-threaded.mjs","ort-wasm-simd-threaded.wasm","ort.wasm.min.js","vision-host.cjs","YOLOX-LICENSE.txt","yolox.onnx"].map(n=>({from:'vision/'+n,to:'resources/app/vision/'+n})),{from:'desktop/profile-directory.cjs',to:'resources/app/profile-directory.cjs'},
     {from:'desktop/file-key.cjs',to:'resources/app/file-key.cjs'},
     ...['NotoSansSC.ttf','OFL-NotoSansSC.txt','SOURCE.json'].map(name=>({from:'assets/fonts/'+name,to:'resources/app/assets/fonts/'+name})),
     { from: APP_HTML, to: 'resources/app/index.html' },

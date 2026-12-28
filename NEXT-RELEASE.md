@@ -1,3 +1,11 @@
+# 14.2.0 · Studio Lab
+
+192 节课，新增六节双语视觉实验课。三维学院中打开视觉工作站，完成离线识别、标注、手眼标定和虚拟抓取。
+
+192 lessons including six bilingual vision labs. Open Vision Station in the 3D classroom.
+
+[Release](https://github.com/Zeruik/zerotohand-academy/releases/tag/v14.2.0) · SHA256SUMS.txt
+
 # 14.1.0 · Studio Lab
 
 机器人实验新增三维时间轴。先执行标准任务，再比较偏高抓取、慢走步态或增重飞行。拖动回放查看模型，保留曲线对比同一时间的读数。

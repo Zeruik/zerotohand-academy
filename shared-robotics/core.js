@@ -8,7 +8,7 @@ function gait(t,{mode='trot',stride=.16,lift=.055,period=1.2,height=.36}={}){if(
 const armPath=[{x:.35,y:.55,z:0,grip:0},{x:.6,y:.35,z:.24,grip:0},{x:.6,y:.115,z:.24,grip:0},{x:.6,y:.115,z:.24,grip:1},{x:.6,y:.5,z:.24,grip:1},{x:.3,y:.5,z:-.45,grip:1},{x:.3,y:.115,z:-.45,grip:1},{x:.3,y:.115,z:-.45,grip:0},{x:.35,y:.55,z:0,grip:0}];
 function create(kind='arm'){if(!['arm','dog','drone'].includes(kind))throw Error('UNKNOWN_ROBOT');return{schema:1,kind,time:0,running:false,status:'ready',mode:'manual',target:{x:.55,y:.4,z:.1},q:ik(.55,.4,.1,{elbow:-1}),grip:0,held:false,object:{x:.6,y:.075,z:.24},destination:{x:.3,y:.075,z:-.45},phase:0,phaseTime:0,events:[],options:{speed:1,elbow:-1,stride:.16,lift:.055,period:1.2,height:.36,gait:'trot',mass:1,wind:0,motorFault:false,reachFault:false,graspFault:false,obstacle:false},dog:{x:0,z:0,yaw:0,feet:gait(0)},drone:{x:0,y:0,z:0,vx:0,vy:0,vz:0,roll:0,pitch:0,yaw:0,wx:0,wy:0,wz:0,motors:[0,0,0,0],waypoint:0,settle:0,crashes:0}};}
 function event(s,id){if(!s.events.some(x=>x.id===id))s.events.push({id,time:s.time});}
-function armStep(s,dt){if(s.mode==='mission'){const phase=Math.min(s.phase,armPath.length-1),from=armPath[Math.max(0,phase-1)],to=armPath[phase];s.phaseTime+=dt;const u=clamp(s.phaseTime/1.5,0,1),f=u*u*(3-2*u);s.target={x:from.x+(to.x-from.x)*f,y:from.y+(to.y-from.y)*f,z:from.z+(to.z-from.z)*f};if(s.options.reachFault&&phase>=1)s.target.x=1.6;if(s.options.graspFault&&phase>=1&&phase<=7)s.target.y+=.2;s.grip=u>.7?to.grip:from.grip;if(u>=1){s.phaseTime=0;s.phase++;event(s,'phase-'+phase);if(s.phase>=armPath.length){s.running=false;s.status=Math.hypot(s.object.x-s.destination.x,s.object.z-s.destination.z)<.06&&!s.held?'complete':'grasp-missed';}}}
+function armStep(s,dt){const route=s.pickPath||armPath;if(s.mode==='mission'){const phase=Math.min(s.phase,route.length-1),from=route[Math.max(0,phase-1)],to=route[phase];s.phaseTime+=dt;const u=clamp(s.phaseTime/1.5,0,1),f=u*u*(3-2*u);s.target={x:from.x+(to.x-from.x)*f,y:from.y+(to.y-from.y)*f,z:from.z+(to.z-from.z)*f};if(s.options.reachFault&&phase>=1)s.target.x=1.6;if(s.options.graspFault&&phase>=1&&phase<=7)s.target.y+=.2;s.grip=u>.7?to.grip:from.grip;if(u>=1){s.phaseTime=0;s.phase++;event(s,'phase-'+phase);if(s.phase>=route.length){s.running=false;s.status=Math.hypot(s.object.x-s.destination.x,s.object.z-s.destination.z)<.06&&!s.held?'complete':'grasp-missed';}}}
 const q=ik(s.target.x,s.target.y,s.target.z,{elbow:s.options.elbow});if(!q){s.status='unreachable';s.running=false;return;}const elbowHeight=.25+.55*Math.sin(q.shoulder);if(s.target.y<.08||elbowHeight<.04){s.status='table-collision';s.running=false;return;}if(s.options.obstacle&&s.target.x>.35&&s.target.x<.7&&s.target.y<.45&&Math.abs(s.target.z)<.18){s.status='obstacle';s.running=false;return;}s.q=q;const tool=fk(q),dist=Math.hypot(tool.x-s.object.x,tool.y-(s.object.y+.04),tool.z-s.object.z);if(s.grip>.8&&!s.held&&dist<.045){s.held=true;event(s,'grasp');}if(s.held){s.object={x:tool.x,y:tool.y-.04,z:tool.z};if(s.grip<.2){s.held=false;s.object.y=.075;event(s,'release');}}
 }
 const droneWaypoints=[[0,1,0],[.85,1,.6],[1.5,1,-.5],[0,1,0],[0,.02,0]];
@@ -21,5 +21,50 @@ function step(s,dt){if(!finite(dt,0,.25))throw Error('DT_RANGE');if(!s.running)r
 function target(s,x,y,z){if(![x,y,z].every(Number.isFinite)||Math.max(Math.abs(x),Math.abs(y),Math.abs(z))>5)throw Error('TARGET_RANGE');s.target={x,y,z};if(s.kind==='arm'){const running=s.running;s.running=true;armStep(s,0);s.running=running&&s.status!=='unreachable';}return s;}
 function run(s,mission=false){s.mode=mission?'mission':'manual';s.status='running';s.running=true;if(s.kind==='drone'&&!mission&&s.target.y<.2)s.target.y=1;return s;}
 function snapshot(s){return copy({schema:1,kind:s.kind,time:s.time,status:s.status,target:s.target,options:s.options,phase:s.phase,events:s.events,q:s.q,dog:s.dog,drone:s.drone,object:s.object,held:s.held});}
-return{create,step,ik,fk,leg,gait,target,run,snapshot,clamp,droneWaypoints,armPath};
+// Fixed overhead camera, affine table and synthetic parts. Coordinates are in mm until dispatch.
+const marks=[[40,32],[440,32],[40,248],[440,248]];
+const table=([u,v])=>[320+.86*u+.13*v,40-.16*u+1.18*v];
+function register(points){
+ if(points.length!==3||points.some(p=>p.length!==2||!p.every(Number.isFinite)))return null;
+ const [[u,v],[x,y],[a,b]]=points,det=(x-u)*(b-v)-(y-v)*(a-u);
+ if(Math.abs(det)<2000)return null;
+ const [o,p,q]=marks.map(table);
+ const map=([i,j])=>{
+  const h=((i-u)*(b-v)-(j-v)*(a-u))/det,k=((j-v)*(x-u)-(i-u)*(y-v))/det;
+  return o.map((n,m)=>n+h*(p[m]-n)+k*(q[m]-n));
+ };
+ const actual=table(marks[3]),estimate=map(marks[3]);
+ const residuals=points.map((pos,i)=>Math.hypot(...pos.map((c,j)=>c-marks[i][j])));
+ const error=Math.hypot(...actual.map((n,i)=>n-estimate[i]));
+ return {map,error,valid:error<=8&&Math.max(...residuals)<=8};
+}
+function segment(rgba,width,height,cut){
+ let n=0,x=0,y=0,red=0,lo=width,hi=-1,top=height,bottom=-1;
+ for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+  const offset=(i+j*width)*4,r=rgba[offset],g=rgba[offset+1],b=rgba[offset+2];
+  if(Math.max(r,g,b)-Math.min(r,g,b)<cut)continue;
+  n++;x+=i+.5;y+=j+.5;red+=(r-b)/255;
+  lo=Math.min(lo,i);hi=Math.max(hi,i);top=Math.min(top,j);bottom=Math.max(bottom,j);
+ }
+ if(n<150||n>10000)return null;
+ const w=hi-lo+1,h=bottom-top+1;
+ return {center:[x/n,y/n],box:[lo,top,w,h],features:[red/n,n/(w*h)],pixels:n};
+}
+function classify(samples,features,k){
+ if(!Number.isInteger(k)||k<1||k>samples.length||k%2===0)return null;
+ const neighbors=samples.map(({features:f,label})=>({label,d:Math.hypot(features[0]-f[0],(features[1]-f[1])*3)})).sort((a,b)=>a.d-b.d).slice(0,k);
+ const count=neighbors.filter(n=>n.label==='A').length;
+ return {label:count>k/2?'A':'B',votes:Math.max(count,k-count),neighbors};
+}
+function pickMission(s,real,estimate,label){
+ if(s.kind!=='arm'||s.time!==0||!['A','B'].includes(label)||![real,estimate].every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<=900)))throw Error('INVALID_PICK');
+ const [x,z]=estimate.map(n=>n/1000);
+ s.object={x:real[0]/1000,y:.075,z:real[1]/1000};
+ s.destination={x:label==='A'?.31:.53,y:.075,z:-.39};
+ s.pickPath=armPath.map((p,i)=>i>=1&&i<=4?{...p,x,z}:i>=5&&i<=7?{...p,x:s.destination.x,z:s.destination.z}:p);
+ return run(s,true);
+}
+const vision={marks,table,register,segment,classify,pickMission};
+
+return{vision,create,step,ik,fk,leg,gait,target,run,snapshot,clamp,droneWaypoints,armPath};
 });

@@ -11,7 +11,7 @@ if(process.platform==='win32')app.setAppUserModelId('ZeroToHand.Desktop');
 function external(url){try{let u=new URL(url);if(u.protocol==='https:'||(u.protocol==='mailto:'&&u.pathname==='zeruik@qq.com'))shell.openExternal(u.href);}catch{}}
 if(!app.requestSingleInstanceLock())app.quit();
 else{let win;app.on('second-instance',()=>{if(win){win.show();if(win.isMinimized())win.restore();win.focus();}});app.whenReady().then(async()=>{
- session.defaultSession.setPermissionRequestHandler((_wc,_permission,reply)=>reply(false));
+ const visionHost=require('./vision/vision-host.cjs').install({session,ipcMain,app,dialog,BrowserWindow});
  Menu.setApplicationMenu(null);
  const entry=pathToFileURL(path.join(__dirname,'index.html')).href;
  const protection=await createProtection(safeStorage);
@@ -24,7 +24,7 @@ else{let win;app.on('second-instance',()=>{if(win){win.show();if(win.isMinimized
  function trusted(event){return !!win&&!win.isDestroyed()&&event.sender===win.webContents&&event.senderFrame===win.webContents.mainFrame&&event.senderFrame.url.split('#')[0]===entry;}
  for(const [channel,handler]of [['manager-load',()=>manager.load()],['manager-save',data=>manager.save(data)],['load',()=>store.load()],['save',data=>store.save(data)],['info',()=>({storage:'local-file',protected:protection.protected,archivePath:archive.directory,migrated:archive.migrated,runtime:process.versions.electron})]])ipcMain.handle('zth9:'+channel,(event,data)=>{if(!trusted(event))throw Error('UNTRUSTED_SENDER');return handler(data);});
  win=new BrowserWindow({show:false,width:1440,height:960,minWidth:460,minHeight:560,backgroundColor:'#f7f3ed',icon:path.join(__dirname,'icon.ico'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
- win.once('ready-to-show',()=>win.show());
+ visionHost.authorize(win,entry);win.once('ready-to-show',()=>win.show());
  let closePending=false,closeReady=false,interruptAccepted=false;
  ipcMain.handle('zth9:close-ready',event=>{if(!trusted(event))throw Error('UNTRUSTED_SENDER');closeReady=true;});
  win.on('close',event=>{
